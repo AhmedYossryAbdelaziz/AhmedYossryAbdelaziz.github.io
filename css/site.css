@@ -1,16 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
+
 :root {
-  --paper: #f2eadc;
-  --paper-2: #e7dcc8;
-  --ink: #1b1914;
-  --muted: #5e584c;
-  --line: #d5c9b2;
-  --signal: #b8431f;
+  --paper: #f3ecdf;
+  --ink: #1c1914;
+  --muted: #3f3a32;
+  --line: #d4c6b0;
+  --signal: #9d3b1c;
   --signal-ink: #fff8f2;
-  --card: rgba(255, 252, 246, 0.72);
-  --shadow: 0 18px 40px rgba(60, 42, 18, 0.06);
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Segoe UI", Candara, sans-serif;
-  --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  --serif: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: "Cascadia Mono", Consolas, monospace;
 }
 
 * { box-sizing: border-box; }
@@ -27,6 +26,8 @@ body {
 }
 
 a { color: inherit; }
+::selection { background: #efc7b6; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 img { max-width: 100%; }
 
 .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
@@ -51,11 +52,17 @@ nav { display: flex; gap: 1.1rem; font-size: 0.92rem; }
 nav a { text-decoration: none; border-bottom: 1px solid transparent; }
 nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--signal); }
 
-.hero { padding: 2.6rem 0 1.4rem; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 2rem; align-items: end; }
-.kicker { letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.75rem; color: var(--signal); margin: 0 0 0.6rem; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
-h1 { font-size: clamp(2.4rem, 5vw, 4.4rem); margin: 0 0 0.8rem; }
-.lede { font-size: 1.2rem; max-width: 40rem; margin: 0; }
+.hero { padding: 2.8rem 0 0.4rem; max-width: 40rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 650; letter-spacing: -0.03em; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); margin: 0 0 0.9rem; }
+h2 { font-size: 1.55rem; margin: 2rem 0 0.35rem; }
+.lede { font-size: 1.25rem; max-width: 38rem; margin: 0 0 1.4rem; }
+.groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; padding-bottom: 2rem; }
+.index-list { list-style: none; margin: 0; padding: 0; }
+.index-list li { padding: 0.85rem 0 0.95rem; border-top: 1px solid var(--line); }
+.index-list a { font-family: var(--serif); font-size: 1.35rem; font-weight: 650; text-decoration: none; letter-spacing: -0.02em; }
+.index-list a:hover { color: var(--signal); }
+.index-list p { margin: 0.15rem 0 0; color: var(--muted); max-width: 42ch; }
 .hero-card, .card, .tool-card, .ad-slot {
   background: var(--card);
   border: 1px solid var(--line);
@@ -92,7 +99,7 @@ input, select, textarea, button {
   font: inherit;
   color: var(--ink);
 }
-textarea, input[type="text"], input[type="number"], input[type="password"], select {
+textarea, input[type="text"], input[type="search"], input[type="number"], input[type="password"], select {
   width: 100%;
   background: #fffdf8;
   border: 1px solid var(--line);
@@ -130,16 +137,19 @@ button:hover, .button:hover { background: var(--signal); color: var(--signal-ink
 .entry h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
 .entry p { margin: 0; white-space: pre-wrap; }
 
-.article { max-width: 44rem; padding: 1.6rem 0 2.4rem; }
-.article h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.article > .meta { display: none; }
+.article { max-width: 68ch; padding: 2rem 0 2.6rem; }
+.article h1 { font-size: clamp(2.1rem, 4vw, 3.35rem); margin-bottom: 1rem; }
+.article h2 { margin-top: 1.8rem; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .site-footer { border-top: 1px solid var(--ink); padding: 1.2rem 0 2rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer a { color: var(--signal); }
 .site-footer nav { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
 .filter { margin: 0 0 1rem; }
-.filter input { max-width: 24rem; }
+.filter input { max-width: 28rem; }
 
 @media (max-width: 800px) {
-  .hero, .layout, .product-hero, .grid { grid-template-columns: 1fr; }
-  nav { gap: 0.7rem; }
+  .hero, .layout, .product-hero, .grid, .groups { grid-template-columns: 1fr; }
+  .mast { align-items: flex-start; flex-direction: column; }
+  nav { gap: 0.75rem; flex-wrap: wrap; }
 }

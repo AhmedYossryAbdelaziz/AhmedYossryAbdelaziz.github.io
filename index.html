@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plain Circuit — technology in plain language</title>
-  <meta name="description" content="Plain Circuit explains everyday technology in ordinary words: the web, security, hardware, and the software on your own machine.">
+  <title>Plain Circuit — plain guides to phones, Wi-Fi, and the web</title>
+  <meta name="description" content="Plain-language explanations of passwords, Wi-Fi, batteries, USB-C, passkeys, and how the web works. Read any article. No account.">
+  <meta property="og:title" content="Plain Circuit — plain guides to phones, Wi-Fi, and the web">
+  <meta property="og:description" content="Plain-language explanations of passwords, Wi-Fi, batteries, USB-C, passkeys, and how the web works.">
+  <meta property="og:url" content="https://ahmedyossryabdelaziz.github.io/">
+  <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -20,138 +24,75 @@
     </header>
 
     <section class="hero">
-      <div>
-        <p class="kicker">Guides for everyday technology</p>
-        <h1>Understand the technology you already use.</h1>
-        <p class="lede">Short, plain-language guides to Wi-Fi, passwords, batteries, storage, and the web. Three small tools run in your browser and keep what you type on your device.</p>
-      </div>
-      <aside class="hero-card">
-        <strong>No account needed</strong>
-        <p>Pick a topic and read it. Nothing to install, and nothing to sign up for.</p>
-        <p><a class="button" href="articles/">Browse the articles</a></p>
-      </aside>
-    </section>
-
-    <section class="section">
-      <h2>Topics</h2>
+      <h1>Understand the technology you already use.</h1>
+      <p class="lede">Short guides to phones, Wi-Fi, passwords, batteries, and the web. The tools stay in your browser.</p>
       <div class="filter">
         <label for="q">Find a topic</label>
-        <input id="q" type="text" data-filter placeholder="Try wifi, battery, password, cloud">
-      </div>
-      <div class="grid">
-        <a class="card" data-card="web link dns browser page http" href="articles/what-happens-when-you-open-a-link.html">
-          <p class="meta">The web</p>
-          <h3>What happens when you open a link</h3>
-          <p>The name, the lock, and the first page.</p>
-        </a>
-        <a class="card" data-card="web dns name address phone book" href="articles/what-dns-is.html">
-          <p class="meta">The web</p>
-          <h3>What DNS is</h3>
-          <p>How a name becomes the address of a server.</p>
-        </a>
-        <a class="card" data-card="web cookies tracking sign in" href="articles/what-cookies-are.html">
-          <p class="meta">The web</p>
-          <h3>What a browser cookie is</h3>
-          <p>The note a site asks your browser to keep.</p>
-        </a>
-        <a class="card" data-card="web search google ranking crawler" href="articles/how-search-finds-a-page.html">
-          <p class="meta">The web</p>
-          <h3>How a search engine finds a page</h3>
-          <p>Crawlers, the index, and why ads are a separate list.</p>
-        </a>
-        <a class="card" data-card="web ai crawler ads money visit" href="articles/when-an-ai-reads-your-page.html">
-          <p class="meta">The web</p>
-          <h3>When an AI reads your page</h3>
-          <p>A robot fetch is not a paid ad view.</p>
-        </a>
-        <a class="card" data-card="security password manager vault" href="articles/how-password-managers-work.html">
-          <p class="meta">Security</p>
-          <h3>How password managers work</h3>
-          <p>What the master password protects.</p>
-        </a>
-        <a class="card" data-card="security encryption https padlock key" href="articles/what-encryption-means.html">
-          <p class="meta">Security</p>
-          <h3>What encryption means</h3>
-          <p>Scrambled messages, keys, and the padlock.</p>
-        </a>
-        <a class="card" data-card="security two factor 2fa codes authenticator" href="articles/two-factor-codes.html">
-          <p class="meta">Security</p>
-          <h3>What those six-digit codes are for</h3>
-          <p>A second check besides the password.</p>
-        </a>
-        <a class="card" data-card="networks wifi wpa password guest" href="articles/how-wifi-stays-private.html">
-          <p class="meta">Networks</p>
-          <h3>How Wi-Fi keeps a network private</h3>
-          <p>What the password is doing on the radio.</p>
-        </a>
-        <a class="card" data-card="networks vpn tunnel privacy cafe" href="articles/what-a-vpn-does.html">
-          <p class="meta">Networks</p>
-          <h3>What a VPN does and does not do</h3>
-          <p>A different door, not a disguise.</p>
-        </a>
-        <a class="card" data-card="hardware cpu processor cores gigahertz" href="articles/what-a-cpu-does.html">
-          <p class="meta">Hardware</p>
-          <h3>What a processor actually does</h3>
-          <p>Instructions, cores, and the gigahertz number.</p>
-        </a>
-        <a class="card" data-card="hardware cache cpu memory l1 l2 l3" href="articles/what-a-cpu-cache-is.html">
-          <p class="meta">Hardware</p>
-          <h3>What a CPU cache is</h3>
-          <p>The small fast copy next to the chip.</p>
-        </a>
-        <a class="card" data-card="hardware ram storage ssd memory disk" href="articles/ram-versus-storage.html">
-          <p class="meta">Hardware</p>
-          <h3>RAM and storage are not the same thing</h3>
-          <p>Workspace versus the filing cabinet.</p>
-        </a>
-        <a class="card" data-card="hardware gpu graphics card video game" href="articles/what-a-graphics-card-does.html">
-          <p class="meta">Hardware</p>
-          <h3>What a graphics card does</h3>
-          <p>Millions of similar calculations at once.</p>
-        </a>
-        <a class="card" data-card="hardware battery phone charge lithium" href="articles/why-batteries-wear-out.html">
-          <p class="meta">Hardware</p>
-          <h3>Why phone batteries wear out</h3>
-          <p>Cycles, heat, and the health percentage.</p>
-        </a>
-        <a class="card" data-card="software updates security patches" href="articles/why-software-updates-matter.html">
-          <p class="meta">Software</p>
-          <h3>Why software updates matter</h3>
-          <p>A repaired door, not only a new coat of paint.</p>
-        </a>
-        <a class="card" data-card="software cloud server files account" href="articles/what-the-cloud-is.html">
-          <p class="meta">Software</p>
-          <h3>What “the cloud” actually is</h3>
-          <p>Someone else’s computer, reached over the network.</p>
-        </a>
-        <a class="card" data-card="software local offline files backup" href="articles/software-that-stays-on-your-machine.html">
-          <p class="meta">Software</p>
-          <h3>Software that stays on your machine</h3>
-          <p>When the real copy lives on your device.</p>
-        </a>
+        <input id="q" type="search" data-filter placeholder="Wi-Fi, battery, passkey, USB">
       </div>
     </section>
 
-    <section class="section">
-      <h2>Tools</h2>
-      <div class="grid">
-        <a class="tool-card" href="tools/phrase-forge.html">
-          <p class="meta">In the browser</p>
-          <h3>Phrase Forge</h3>
-          <p>A random passphrase from 256 words.</p>
-        </a>
-        <a class="tool-card" href="tools/json-shape.html">
-          <p class="meta">In the browser</p>
-          <h3>JSON Shape</h3>
-          <p>Check and format a JSON document.</p>
-        </a>
-        <a class="tool-card" href="tools/size-ladder.html">
-          <p class="meta">In the browser</p>
-          <h3>Size Ladder</h3>
-          <p>Bytes, kilobytes, megabytes, gigabytes.</p>
-        </a>
-      </div>
-    </section>
+    <div class="groups">
+      <section>
+        <h2>The web</h2>
+        <ul class="index-list">
+          <li data-card="web link page browser"><a href="articles/what-happens-when-you-open-a-link.html">What happens when you open a link</a><p>From the address bar to the page.</p></li>
+          <li data-card="web dns name address"><a href="articles/what-dns-is.html">What DNS is</a><p>How a name becomes a server’s address.</p></li>
+          <li data-card="web cookies sign in"><a href="articles/what-cookies-are.html">What a browser cookie is</a><p>The note a site asks your browser to keep.</p></li>
+          <li data-card="web search google"><a href="articles/how-search-finds-a-page.html">How a search engine finds a page</a><p>Crawlers, the index, and paid results.</p></li>
+          <li data-card="web ai crawler ads"><a href="articles/when-an-ai-reads-your-page.html">When an AI reads your page</a><p>A robot fetch is not a paid visit.</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Security</h2>
+        <ul class="index-list">
+          <li data-card="security password manager"><a href="articles/how-password-managers-work.html">How password managers work</a><p>What the master password protects.</p></li>
+          <li data-card="security passkey passwordless"><a href="articles/what-a-passkey-is.html">What a passkey is</a><p>A login that never sends a shared password.</p></li>
+          <li data-card="security encryption https"><a href="articles/what-encryption-means.html">What encryption means</a><p>Keys, and what the padlock covers.</p></li>
+          <li data-card="security two factor codes"><a href="articles/two-factor-codes.html">What those six-digit codes are for</a><p>A second check besides the password.</p></li>
+          <li data-card="security permissions apps camera location"><a href="articles/why-apps-ask-for-permissions.html">Why apps ask for permissions</a><p>Camera, location, and what you can refuse.</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Networks</h2>
+        <ul class="index-list">
+          <li data-card="wifi password wpa"><a href="articles/how-wifi-stays-private.html">How Wi-Fi keeps a network private</a><p>What the password does on the radio.</p></li>
+          <li data-card="wifi 6 7 router"><a href="articles/wifi-6-and-wifi-7.html">What Wi-Fi 6 and Wi-Fi 7 change</a><p>Speed labels, and what they do not secure.</p></li>
+          <li data-card="5g phone mobile signal"><a href="articles/what-5g-changes.html">What 5G actually changes</a><p>Capacity, coverage, and indoor signal.</p></li>
+          <li data-card="esim phone carrier sim"><a href="articles/what-an-esim-is.html">What an eSIM is</a><p>A carrier profile without a plastic card.</p></li>
+          <li data-card="vpn tunnel privacy"><a href="articles/what-a-vpn-does.html">What a VPN does and does not do</a><p>A different door, not a disguise.</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Phones and hardware</h2>
+        <ul class="index-list">
+          <li data-card="usb-c cable charger"><a href="articles/what-usb-c-changed.html">What USB-C actually changed</a><p>One plug shape, many different cables.</p></li>
+          <li data-card="nfc tap to pay wallet"><a href="articles/how-tap-to-pay-works.html">How tap-to-pay works</a><p>A short-range radio and a stand-in card number.</p></li>
+          <li data-card="ai phone on device cloud"><a href="articles/ai-on-your-phone.html">AI on your phone, and AI in a data center</a><p>Which one sends your photo away.</p></li>
+          <li data-card="battery phone charge"><a href="articles/why-batteries-wear-out.html">Why phone batteries wear out</a><p>Heat, cycles, and the health percentage.</p></li>
+          <li data-card="cpu processor"><a href="articles/what-a-cpu-does.html">What a processor actually does</a><p>Instructions, cores, and gigahertz.</p></li>
+          <li data-card="cache memory cpu"><a href="articles/what-a-cpu-cache-is.html">What a CPU cache is</a><p>The small fast copy next to the chip.</p></li>
+          <li data-card="ram storage ssd"><a href="articles/ram-versus-storage.html">RAM and storage are not the same thing</a><p>Workspace versus the filing cabinet.</p></li>
+          <li data-card="gpu graphics card"><a href="articles/what-a-graphics-card-does.html">What a graphics card does</a><p>A flood of similar calculations.</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Software</h2>
+        <ul class="index-list">
+          <li data-card="updates patches security"><a href="articles/why-software-updates-matter.html">Why software updates matter</a><p>A repaired door, not only a new coat of paint.</p></li>
+          <li data-card="cloud files server"><a href="articles/what-the-cloud-is.html">What “the cloud” actually is</a><p>Someone else’s computer.</p></li>
+          <li data-card="local offline files"><a href="articles/software-that-stays-on-your-machine.html">Software that stays on your machine</a><p>When the real copy lives on your device.</p></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <ul class="index-list">
+          <li data-card="tool passphrase password"><a href="tools/phrase-forge.html">Phrase Forge</a><p>A random passphrase from 256 words.</p></li>
+          <li data-card="tool json format"><a href="tools/json-shape.html">JSON Shape</a><p>Check and format a JSON document.</p></li>
+          <li data-card="tool bytes megabytes size"><a href="tools/size-ladder.html">Size Ladder</a><p>Bytes, kilobytes, megabytes, gigabytes.</p></li>
+        </ul>
+      </section>
+    </div>
 
     <footer class="site-footer">
       <nav>
