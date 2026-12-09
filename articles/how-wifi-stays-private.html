@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Wi-Fi keeps a network private — Plain Circuit</title>
+  <meta name="description" content="A Wi-Fi password does not travel as the password on every packet. Open networks do not offer that lock.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="article">
+      <p class="meta">Networks · 7 minute read</p>
+      <h1>How Wi-Fi keeps a network private</h1>
+<p>Wi-Fi is a radio. Anyone nearby can hear the radio. Privacy comes from encryption on top of that radio, not from the signal being hard to find.</p>
+<h2>What the password is for</h2>
+<p>On a home network using WPA2 or WPA3, the password is the shared secret that lets a device join and derive keys. Your laptop does not shout the password in the clear with every page you open. After the join, the frames between your device and the router are encrypted. A neighbor with a laptop can see that a network exists. They should not be able to read the pages inside those frames.</p>
+<p>WPA3 is the newer handshake and handles weak passwords more carefully than WPA2. If the router offers WPA3, use it. A long password still matters, because a short one can be guessed offline from a captured handshake on older setups.</p>
+<h2>Open and guest networks</h2>
+<p>A network with no password does not give you that lock. A café hotspot can see the names of sites you open if your device asks in the clear, and it can see anything that is not protected by HTTPS. Use the guest network at home for visitors so their phones are not on the same network as your disks and your printer. The guest password can be shared. The main password should stay with the household.</p>
+      <p><a href="index.html">All articles</a></p>
+    </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>

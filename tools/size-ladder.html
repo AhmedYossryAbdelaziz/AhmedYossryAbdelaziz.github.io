@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Size Ladder — Plain Circuit</title>
+  <meta name="description" content="Convert bytes, kilobytes, megabytes, gigabytes, and terabytes.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="../articles/">Articles</a>
+        <a href="index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <section class="tool">
+      <p class="kicker">Tool</p>
+      <h1>Size Ladder</h1>
+      <p class="lede">Memory in a computer is usually counted in steps of 1,024. Disks and network plans are often counted in steps of 1,000. Both answers are shown.</p>
+      <div class="row">
+        <div>
+          <label for="amount">Amount</label>
+          <input id="amount" type="number" min="0" step="any" value="1">
+        </div>
+        <div>
+          <label for="unit">Unit</label>
+          <select id="unit">
+            <option value="0">bytes</option>
+            <option value="1">kilobytes</option>
+            <option value="2" selected>megabytes</option>
+            <option value="3">gigabytes</option>
+            <option value="4">terabytes</option>
+          </select>
+        </div>
+      </div>
+      <div id="out" class="output" aria-live="polite"></div>
+      <p class="note">A file that says 1 GB on a drive sold in decimal units holds 1,000,000,000 bytes. A program that reports gibibytes will call that about 0.93 GiB.</p>
+    </section>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    var NAMES = ["bytes", "KB / KiB", "MB / MiB", "GB / GiB", "TB / TiB"];
+    function render() {
+      var amount = Number(document.getElementById("amount").value);
+      var unit = Number(document.getElementById("unit").value);
+      var box = document.getElementById("out");
+      if (!isFinite(amount) || amount < 0) {
+        box.textContent = "Enter a number that is zero or greater.";
+        return;
+      }
+      var bytes1000 = amount * Math.pow(1000, unit);
+      var bytes1024 = amount * Math.pow(1024, unit);
+      var lines = ["If each step is 1,000 (disk labels and many phone plans):"];
+      for (var i = 0; i < 5; i++) lines.push("  " + (bytes1000 / Math.pow(1000, i)).toLocaleString(undefined, { maximumFractionDigits: 4 }) + "  " + NAMES[i].split(" / ")[0]);
+      lines.push("");
+      lines.push("If each step is 1,024 (RAM and many operating systems):");
+      for (var j = 0; j < 5; j++) lines.push("  " + (bytes1024 / Math.pow(1024, j)).toLocaleString(undefined, { maximumFractionDigits: 4 }) + "  " + (j === 0 ? "bytes" : ["KiB", "MiB", "GiB", "TiB"][j - 1]));
+      box.textContent = lines.join("\n");
+    }
+    document.getElementById("amount").addEventListener("input", render);
+    document.getElementById("unit").addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

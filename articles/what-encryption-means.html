@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What encryption means — Plain Circuit</title>
+  <meta name="description" content="Encryption scrambles a message so only someone with the key can read it. A padlock is not anonymity.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="article">
+      <p class="meta">Security · 7 minute read</p>
+      <h1>What encryption means</h1>
+<p>Encryption turns a readable message into something that looks like noise, using a key. The same key, or a matching private key, turns the noise back into the message. Without the key, the noise is not a puzzle a person is meant to solve by staring at it.</p>
+<h2>Two ways to share the key</h2>
+<p>With a shared secret, both sides already know the same key. That is simple, and getting the secret to the other person without leaking it is the hard part. With a public key, you can lock a message using a key the whole world is allowed to see, and only the matching private key unlocks it. HTTPS uses that idea so your browser and a new website can agree on a session key even though they have never met.</p>
+<h2>What the padlock covers</h2>
+<p>The padlock means the page you are reading was scrambled on the way from that site, and the browser checked the site’s certificate. Someone on the café Wi-Fi should not be able to read the page or change it quietly. They can still see that your device talked to that site. The site itself can see what you type into it, because it has the key. Encryption protects the pipe. It does not decide whether you trust the person at the other end.</p>
+      <p><a href="index.html">All articles</a></p>
+    </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>

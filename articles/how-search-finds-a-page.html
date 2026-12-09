@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a search engine finds a page — Plain Circuit</title>
+  <meta name="description" content="Search engines fetch pages, save a copy of the words, and order the results. Ads are a separate list.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="article">
+      <p class="meta">The web · 7 minute read</p>
+      <h1>How a search engine finds a page</h1>
+<p>A search engine does not know a page exists until something points at it or a person submits it. A program called a crawler then fetches the page, follows the links, and comes back later to see what changed.</p>
+<h2>The index</h2>
+<p>The fetched words go into an index, a structure built to answer “which pages mention this phrase?” quickly. When you search, the engine looks in the index. It does not read the whole web at that moment. The order of the results is a ranking: the words on the page, the words in the links that point at it, how the page behaves on a phone, and many other signals the companies revise constantly. A useful page that no other page links to can sit unseen. A famous page can rank for a query even when a newer page explains it more clearly.</p>
+<h2>Ads are labeled separately</h2>
+<p>The paid results at the top are chosen by an auction among advertisers. They are not the same list as the unpaid results, and the page is supposed to mark them. Paying for a search ad does not rewrite the unpaid ranking. It buys a placement next to it.</p>
+<p>A brand-new site can be absent from search for days or weeks because the crawler has not fetched it yet, or because nothing links to it. That delay is normal. It is not a sign that the site is blocked.</p>
+      <p><a href="index.html">All articles</a></p>
+    </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>

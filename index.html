@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain Circuit — technology in plain language</title>
+  <meta name="description" content="Plain Circuit explains everyday technology in ordinary words: the web, security, hardware, and the software on your own machine.">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="articles/">Articles</a>
+        <a href="tools/">Tools</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">A public field guide</p>
+        <h1>Technology, written so anyone can follow it.</h1>
+        <p class="lede">Eighteen short articles on how computers, phones, and the web actually behave, plus three tools that run in your browser and do not upload what you type.</p>
+      </div>
+      <aside class="hero-card">
+        <strong>Start anywhere</strong>
+        <p>Each article stands on its own. The words are checked against how the technology works, and the pages do not ask you to install anything.</p>
+        <p><a class="button" href="articles/">Browse the articles</a></p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>Topics</h2>
+      <div class="filter">
+        <label for="q">Find a topic</label>
+        <input id="q" type="text" data-filter placeholder="Try wifi, battery, password, cloud">
+      </div>
+      <div class="grid">
+        <a class="card" data-card="web link dns browser page http" href="articles/what-happens-when-you-open-a-link.html">
+          <p class="meta">The web</p>
+          <h3>What happens when you open a link</h3>
+          <p>The name, the lock, and the first page.</p>
+        </a>
+        <a class="card" data-card="web dns name address phone book" href="articles/what-dns-is.html">
+          <p class="meta">The web</p>
+          <h3>What DNS is</h3>
+          <p>How a name becomes the address of a server.</p>
+        </a>
+        <a class="card" data-card="web cookies tracking sign in" href="articles/what-cookies-are.html">
+          <p class="meta">The web</p>
+          <h3>What a browser cookie is</h3>
+          <p>The note a site asks your browser to keep.</p>
+        </a>
+        <a class="card" data-card="web search google ranking crawler" href="articles/how-search-finds-a-page.html">
+          <p class="meta">The web</p>
+          <h3>How a search engine finds a page</h3>
+          <p>Crawlers, the index, and why ads are a separate list.</p>
+        </a>
+        <a class="card" data-card="web ai crawler ads money visit" href="articles/when-an-ai-reads-your-page.html">
+          <p class="meta">The web</p>
+          <h3>When an AI reads your page</h3>
+          <p>A robot fetch is not a paid ad view.</p>
+        </a>
+        <a class="card" data-card="security password manager vault" href="articles/how-password-managers-work.html">
+          <p class="meta">Security</p>
+          <h3>How password managers work</h3>
+          <p>What the master password protects.</p>
+        </a>
+        <a class="card" data-card="security encryption https padlock key" href="articles/what-encryption-means.html">
+          <p class="meta">Security</p>
+          <h3>What encryption means</h3>
+          <p>Scrambled messages, keys, and the padlock.</p>
+        </a>
+        <a class="card" data-card="security two factor 2fa codes authenticator" href="articles/two-factor-codes.html">
+          <p class="meta">Security</p>
+          <h3>What those six-digit codes are for</h3>
+          <p>A second check besides the password.</p>
+        </a>
+        <a class="card" data-card="networks wifi wpa password guest" href="articles/how-wifi-stays-private.html">
+          <p class="meta">Networks</p>
+          <h3>How Wi-Fi keeps a network private</h3>
+          <p>What the password is doing on the radio.</p>
+        </a>
+        <a class="card" data-card="networks vpn tunnel privacy cafe" href="articles/what-a-vpn-does.html">
+          <p class="meta">Networks</p>
+          <h3>What a VPN does and does not do</h3>
+          <p>A different door, not a disguise.</p>
+        </a>
+        <a class="card" data-card="hardware cpu processor cores gigahertz" href="articles/what-a-cpu-does.html">
+          <p class="meta">Hardware</p>
+          <h3>What a processor actually does</h3>
+          <p>Instructions, cores, and the gigahertz number.</p>
+        </a>
+        <a class="card" data-card="hardware cache cpu memory l1 l2 l3" href="articles/what-a-cpu-cache-is.html">
+          <p class="meta">Hardware</p>
+          <h3>What a CPU cache is</h3>
+          <p>The small fast copy next to the chip.</p>
+        </a>
+        <a class="card" data-card="hardware ram storage ssd memory disk" href="articles/ram-versus-storage.html">
+          <p class="meta">Hardware</p>
+          <h3>RAM and storage are not the same thing</h3>
+          <p>Workspace versus the filing cabinet.</p>
+        </a>
+        <a class="card" data-card="hardware gpu graphics card video game" href="articles/what-a-graphics-card-does.html">
+          <p class="meta">Hardware</p>
+          <h3>What a graphics card does</h3>
+          <p>Millions of similar calculations at once.</p>
+        </a>
+        <a class="card" data-card="hardware battery phone charge lithium" href="articles/why-batteries-wear-out.html">
+          <p class="meta">Hardware</p>
+          <h3>Why phone batteries wear out</h3>
+          <p>Cycles, heat, and the health percentage.</p>
+        </a>
+        <a class="card" data-card="software updates security patches" href="articles/why-software-updates-matter.html">
+          <p class="meta">Software</p>
+          <h3>Why software updates matter</h3>
+          <p>A repaired door, not only a new coat of paint.</p>
+        </a>
+        <a class="card" data-card="software cloud server files account" href="articles/what-the-cloud-is.html">
+          <p class="meta">Software</p>
+          <h3>What “the cloud” actually is</h3>
+          <p>Someone else’s computer, reached over the network.</p>
+        </a>
+        <a class="card" data-card="software local offline files backup" href="articles/software-that-stays-on-your-machine.html">
+          <p class="meta">Software</p>
+          <h3>Software that stays on your machine</h3>
+          <p>When the real copy lives on your device.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Tools</h2>
+      <div class="grid">
+        <a class="tool-card" href="tools/phrase-forge.html">
+          <p class="meta">In the browser</p>
+          <h3>Phrase Forge</h3>
+          <p>A random passphrase from 256 words.</p>
+        </a>
+        <a class="tool-card" href="tools/json-shape.html">
+          <p class="meta">In the browser</p>
+          <h3>JSON Shape</h3>
+          <p>Check and format a JSON document.</p>
+        </a>
+        <a class="tool-card" href="tools/size-ladder.html">
+          <p class="meta">In the browser</p>
+          <h3>Size Ladder</h3>
+          <p>Bytes, kilobytes, megabytes, gigabytes.</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <nav>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit is an independent guide. No ads are running on this site. Published 9 December 2026.</p>
+    </footer>
+  </div>
+  <script src="js/filter.js"></script>
+</body>
+</html>

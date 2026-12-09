@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When an AI reads your page — Plain Circuit</title>
+  <meta name="description" content="AI crawlers can fetch an article. That fetch is not an ad impression and ad networks do not pay for it.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+      <article class="article">
+        <p class="meta">Advertising · 8 minute read</p>
+        <h1>When an AI reads your page</h1>
+        <p>An AI company can download this article. That download does not count as a paid advertisement. Ad networks pay when a real person’s browser loads an ad and, for some ads, when that person clicks it. A robot fetching HTML is a different event, and it pays nothing.</p>
+        <h2>Two different counters</h2>
+        <p>A page view in your own logs means something requested the file. Google AdSense, and the other display-ad networks, keep a second counter. They throw away traffic they classify as invalid: data-center bots, repeated refreshes, hidden pages, and clicks that do not look like a person choosing an ad. Their help pages say publishers are not paid for invalid traffic.</p>
+        <p>ChatGPT’s crawler, Google’s training crawler, Claude’s crawler, and Common Crawl all ask for pages the way a browser does. They do not render an ad unit and they do not click it. If your server log says “one visit,” the ad account still says zero.</p>
+        <h2>The case that does count</h2>
+        <p>Sometimes a person asks a chatbot a question, the chatbot names your article, and the person clicks through. That second step is a human visit. If the page loads long enough for an approved ad to render in their browser, that impression can count. The payment comes from the person, not from the AI that mentioned you.</p>
+        <p>A summary that stays inside the chatbot never loads your page and never loads your ad. You can be quoted and still earn nothing from that conversation.</p>
+        <h2>What the ad check looks for</h2>
+        <p>Before a new site can show ads, a reviewer at the ad network reads it. Google’s publisher policies reject sites that exist only to hold ads, and writing that is mass-produced, thin, or copied. A reviewable site has original pages, a privacy page, and a way to reach the owner. Approval is still a human decision, and a new site often waits days or weeks.</p>
+        <p>After approval, income follows where the readers live and what the page is about. A technology page read in a country where advertisers pay less can earn a few dollars per thousand human views, sometimes less. There is no setting that turns crawler traffic into that rate.</p>
+        <h2>What you can measure</h2>
+        <p>Look at the ad network’s report, not the raw server log. The report’s “impressions” number is the one tied to money. If impressions stay near zero while the server log is full of known bot names, the bots are doing what bots do: reading for free.</p>
+        <p>Blocking a crawler in <code>robots.txt</code> stops some AI companies from training on the page. It does not create a bill. The companies that ignore the file were never going to pay for the copy they took.</p>
+        <p><a href="index.html">All articles</a></p>
+      </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>

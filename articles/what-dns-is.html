@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What DNS is — Plain Circuit</title>
+  <meta name="description" content="DNS turns a name like example.com into the numeric address of a server.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <article class="article">
+      <p class="meta">The web · 6 minute read</p>
+      <h1>What DNS is</h1>
+<p>Computers find each other with numbers. People type names. The Domain Name System is the directory that connects the two. When you open <code>example.com</code>, some resolver has to answer with an address the browser can connect to.</p>
+<h2>Who answers</h2>
+<p>Your device remembers recent answers. If the name is not in that short memory, it asks a resolver. That is often your internet provider, or a resolver you chose in the router or the operating system. The resolver may ask the hierarchy of DNS servers: the root, then the servers for <code>.com</code>, then the servers for that site. The answer includes a time to live, a number of seconds the answer may be reused.</p>
+<h2>When a name breaks</h2>
+<p>If the directory is wrong, slow, or blocked, one site can fail while others open. Changing Wi-Fi networks, an old remembered answer, or a typo in the name all look like “the internet is down” when the radio and the cable are fine. DNS tells your device where to go. It does not, by itself, hide the names you look up from the resolver you asked.</p>
+<p>The rest of the trip, after the number is known, is the story in <a href="what-happens-when-you-open-a-link.html">what happens when you open a link</a>.</p>
+      <p><a href="index.html">All articles</a></p>
+    </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>

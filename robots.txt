@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedyossryabdelaziz.github.io/plain-circuit/sitemap.xml

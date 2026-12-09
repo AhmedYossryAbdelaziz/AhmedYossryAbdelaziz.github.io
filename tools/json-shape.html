@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON Shape — Plain Circuit</title>
+  <meta name="description" content="Format, minify, and validate JSON in the browser.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="../articles/">Articles</a>
+        <a href="index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <section class="tool">
+      <p class="kicker">Tool</p>
+      <h1>JSON Shape</h1>
+      <p class="lede">Paste a JSON document. The check runs on this computer. The text is not uploaded.</p>
+      <label for="src">JSON</label>
+      <textarea id="src" spellcheck="false">{
+  "topic": "technology",
+  "ready": true
+}</textarea>
+      <div class="row">
+        <button id="pretty" type="button">Format</button>
+        <button id="mini" class="secondary" type="button">Minify</button>
+      </div>
+      <p id="msg" class="note" role="status"></p>
+    </section>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    function run(space) {
+      var box = document.getElementById("src");
+      var msg = document.getElementById("msg");
+      try {
+        var data = JSON.parse(box.value);
+        box.value = JSON.stringify(data, null, space);
+        msg.className = "note";
+        msg.textContent = "Valid JSON.";
+      } catch (err) {
+        msg.className = "error";
+        msg.textContent = err.message;
+      }
+    }
+    document.getElementById("pretty").addEventListener("click", function () { run(2); });
+    document.getElementById("mini").addEventListener("click", function () { run(0); });
+  </script>
+</body>
+</html>

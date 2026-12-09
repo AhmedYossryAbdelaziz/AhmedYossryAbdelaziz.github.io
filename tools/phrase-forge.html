@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phrase Forge — Plain Circuit</title>
+  <meta name="description" content="Generate a passphrase in the browser with cryptographic random numbers.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="../articles/">Articles</a>
+        <a href="index.html" aria-current="page">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+    <section class="tool">
+      <p class="kicker">Tool</p>
+      <h1>Phrase Forge</h1>
+      <p class="lede">Six words from a list of 256 is 48 bits of randomness. That is a reasonable personal passphrase. Add words for a more important account. This page uses the browser’s cryptographic random numbers, and the phrase never leaves the device.</p>
+      <div class="row">
+        <div>
+          <label for="count">Number of words</label>
+          <input id="count" type="number" min="4" max="12" value="6">
+        </div>
+        <div>
+          <label for="sep">Separator</label>
+          <input id="sep" type="text" value="-">
+        </div>
+        <button id="make" type="button">Make a phrase</button>
+        <button id="copy" class="secondary" type="button">Copy</button>
+      </div>
+      <p id="phrase" class="output" aria-live="polite">Press “Make a phrase”.</p>
+      <p class="note">Write it down somewhere you control. A passphrase you cannot remember and did not save is gone. This tool does not store it.</p>
+    </section>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+  <script>
+    var WORDS = "acid,acorn,album,amber,anchor,apple,apron,arrow,atlas,audio,autumn,badge,baker,basin,beach,bead,beam,berry,birch,blade,bloom,board,booth,brass,bread,brick,brook,brush,cabin,cable,camel,canal,candy,canoe,cedar,chair,chalk,charm,cherry,cliff,cloak,cloud,coast,cobra,comet,coral,crane,creek,crest,crisp,crown,crystal,daisy,dawn,delta,denim,diary,dune,eagle,earth,ember,fable,feather,fence,fern,field,finch,flame,flask,flint,flock,flour,foam,forest,forum,fox,frost,garden,garlic,geode,giant,glade,glass,globe,glow,goose,grain,grape,grass,grove,guitar,harbor,hazel,heron,hill,honey,hood,horn,horse,hotel,hour,house,ivory,ivy,jade,jelly,jewel,juniper,kettle,key,king,kite,ladder,lake,lamp,lantern,lark,leaf,lemon,light,lilac,linen,lion,lodge,lotus,lunar,maple,marble,marsh,meadow,melon,merit,metal,meter,mint,mirror,mist,moon,moss,mountain,nest,north,oasis,ocean,olive,onyx,orange,orbit,otter,owl,paint,palm,paper,peach,pearl,pebble,petal,pilot,pine,pixel,plain,plow,plume,pocket,pond,poplar,porch,prairie,quartz,quilt,rabbit,radar,rain,raven,reed,ridge,river,robin,rock,roof,root,rose,rowan,ruby,sail,salt,sand,scarf,seed,shade,shell,shore,silk,silver,sky,slate,snow,solar,spark,spring,spruce,square,stable,star,stone,storm,straw,stream,street,sugar,summer,sun,table,terra,thorn,tide,tiger,timber,topaz,tower,trail,tree,trout,tulip,tunnel,valley,velvet,violet,wagon,walnut,water,wave,wheat,willow,wind,window,winter,wire,wolf,wood,wool,yard,year,yellow,zephyr,basil,clover,copper,cotton,cricket,dolphin,dragon,echo,elbow,falcon,fig".split(",");
+    function randomIndex(max) {
+      var buf = new Uint32Array(1);
+      var limit = Math.floor(0x100000000 / max) * max;
+      var value;
+      do {
+        crypto.getRandomValues(buf);
+        value = buf[0];
+      } while (value >= limit);
+      return value % max;
+    }
+    function make() {
+      var n = Math.max(4, Math.min(12, Number(document.getElementById("count").value) || 6));
+      var sep = document.getElementById("sep").value || "-";
+      var words = [];
+      for (var i = 0; i < n; i++) words.push(WORDS[randomIndex(WORDS.length)]);
+      document.getElementById("phrase").textContent = words.join(sep);
+    }
+    document.getElementById("make").addEventListener("click", make);
+    document.getElementById("copy").addEventListener("click", function () {
+      var text = document.getElementById("phrase").textContent;
+      if (!text || text.indexOf(" ") !== -1 && text.indexOf("Press") === 0) return;
+      navigator.clipboard.writeText(text);
+    });
+    if (WORDS.length !== 256) document.getElementById("phrase").textContent = "Word list error: " + WORDS.length;
+  </script>
+</body>
+</html>

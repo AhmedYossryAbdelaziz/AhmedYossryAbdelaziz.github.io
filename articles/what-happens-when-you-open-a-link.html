@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happens when you open a link — Plain Circuit</title>
+  <meta name="description" content="A plain walk through DNS, TCP, TLS, and the first HTTP response when you open a web page.">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <a class="mark" href="../index.html">Plain <span>Circuit</span></a>
+      <nav>
+        <a href="index.html" aria-current="page">Articles</a>
+        <a href="../tools/">Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </header>
+      <article class="article">
+        <p class="meta">The web · 8 minute read</p>
+        <h1>What happens when you open a link</h1>
+        <p>You press Enter on a name like <code>plaincircuit.example</code>. The computer does not know where that name lives. It has to ask, connect, prove who is on the other end, and only then ask for the page. The whole trip often finishes before you notice.</p>
+        <h2>The name becomes a number</h2>
+        <p>Machines on the internet find each other by numeric addresses. The Domain Name System is the phone book. Your browser first checks its own memory. If the name is not there, it asks a resolver, often one run by your internet provider or by a public service you chose. That resolver may ask the root servers where to find <code>.example</code>, then asks those servers where to find the site itself. The answer is an IP address, such as <code>203.0.113.10</code>, plus a time-to-live that says how long the answer may be reused.</p>
+        <h2>A connection, then a lock</h2>
+        <p>The browser opens a TCP connection to that address on port 443, the usual port for encrypted web traffic. TCP’s job is reliable delivery: both sides number the bytes and resend anything that goes missing. It does not hide the bytes.</p>
+        <p>TLS does the hiding. The server presents a certificate, a document signed by a certificate authority your browser already trusts. The browser checks the name, the dates, and the signature. The two sides then agree on session keys. After that, someone watching the cable can see that you talked to the site. They cannot read the page.</p>
+        <h2>The actual request</h2>
+        <p>Inside that lock the browser sends an HTTP request. The important lines are the method (<code>GET</code>), the path (<code>/</code> or <code>/articles/</code>), the host name, and cookies if the site set any on an earlier visit. The server answers with a status code. <code>200</code> means the document is in the body. <code>301</code> or <code>302</code> means “ask again at this other address.” <code>404</code> means the path is not there.</p>
+        <p>The first document is usually HTML. The browser reads it and discovers the rest: the stylesheet, the pictures, the fonts, the scripts. Each of those is another request. HTTP/2 and HTTP/3 let many of those requests share one connection, which is why a page with thirty files does not always feel like thirty round trips.</p>
+        <h2>Then the page is built</h2>
+        <p>The browser turns HTML into a tree of elements, applies CSS, and runs JavaScript. JavaScript can ask for still more data. Until that work finishes, you may see a blank page even though the server already did its part. “The site is slow” can mean a far-away server, a large photo, or a script that waits on something else.</p>
+        <p>Nothing in this sequence pays the site owner. Money enters only if the page also loads an ad from an ad network, or if you buy something, and only when that network’s rules say the visit was a person.</p>
+        <p><a href="index.html">All articles</a></p>
+      </article>
+    <footer class="site-footer">
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>Plain Circuit. No ads are running on this site.</p>
+    </footer>
+  </div>
+</body>
+</html>
